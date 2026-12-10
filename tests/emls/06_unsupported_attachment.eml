@@ -1,0 +1,25 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: Tool
+Message-ID: <s06@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0941431027021033676=="
+
+--===============0941431027021033676==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+See attached.
+
+--===============0941431027021033676==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="setup.exe"
+MIME-Version: 1.0
+
+TVogZmFrZQ==
+
+--===============0941431027021033676==--

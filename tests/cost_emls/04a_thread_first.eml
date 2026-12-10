@@ -1,0 +1,13 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: Cost - air FOB
+Message-ID: <t1@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Air freight FOB, gross weight 80 kg, 2 cartons of 50 x 50 x 50 cm.
+Air freight USD 5.00 per kg. AWB fee USD 25 per shipment.

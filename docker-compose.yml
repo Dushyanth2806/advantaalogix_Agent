@@ -1,0 +1,14 @@
+# One agent container. Secrets come from .env (git-ignored); data lives in the named volume.
+services:
+  agent:
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      DATABASE_URL: sqlite:////data/agent.db      # for PostgreSQL: postgresql+psycopg://user:pass@db:5432/agent
+    volumes:
+      - agent-data:/data
+    restart: unless-stopped
+    stop_grace_period: 60s
+volumes:
+  agent-data:

@@ -1,0 +1,53 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: Air cost with rate card
+Message-ID: <c3@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7088144202196464437=="
+
+--===============7088144202196464437==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Air shipment FOB. Gross weight 120 kg, 4 cartons of 70 x 50 x 50 cm. Please c=
+alculate using the attached rate card.
+
+--===============7088144202196464437==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="airline_rate_card.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjMKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3Vy
+Y2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAv
+SGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAv
+VHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NvbnRlbnRzIDcgMCBSIC9N
+ZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgNiAwIFIgL1Jlc291cmNl
+cyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9J
+bWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRv
+YmoKNCAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDYgMCBSIC9UeXBlIC9DYXRh
+bG9nCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9BdXRob3IgKGFub255bW91cykgL0NyZWF0aW9uRGF0
+ZSAoRDoyMDI2MTIwNzEyMzA0MyswNScwMCcpIC9DcmVhdG9yIChhbm9ueW1vdXMpIC9LZXl3b3Jk
+cyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIwNzEyMzA0MyswNScwMCcpIC9Qcm9kdWNlciAoUmVwb3J0
+TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0ICh1bnNwZWNpZmll
+ZCkgL1RpdGxlICh1bnRpdGxlZCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago2IDAgb2JqCjw8
+Ci9Db3VudCAxIC9LaWRzIFsgMyAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjcgMCBvYmoK
+PDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzMwCj4+
+CnN0cmVhbQpHYXJvPDYjVj8/JjtCVFBNS2I6Qy9qJkEjW1BxQm9SYjRLZ1hbczBZJ0crcUhSazVb
+VHFXIUs8TiRjUDwxPEZwM0gxUFZSXUYtSlRDT2NXbkhWLENdWy9yb0hUYltwYWk1aiUwMGJZcDBd
+bkdJNkUiOkUra2ctJENyJD1ibFd0Oj5AJ09aVSg4aUw9SGVqdFAhYkdXOUZdPlxUWShIVkxjbysn
+KCZLPmInZzUrdWpIUStgJUtZP1lrRUZBXEIpTXNqIW1YMVNcL2xPRF8xIS1dRXQoZUxYI1ZLU0Bl
+T1A6RmcoYD5aMmQya21BKURqV0pfUl0qUVBLKF5kPTAxcXVkb2h0JFo3cD9pM0RUJSMrWUwna1kx
+cm5EOlxXVlhrUD5bVGJgNjhHWTRNKTxEJCpOayQhVkItKlpkaHNZclddO2kiLEU+RWdtfj5lbmRz
+dHJlYW0KZW5kb2JqCnhyZWYKMCA4CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAw
+MCBuIAowMDAwMDAwMDkyIDAwMDAwIG4gCjAwMDAwMDAxOTkgMDAwMDAgbiAKMDAwMDAwMDQwMiAw
+MDAwMCBuIAowMDAwMDAwNDcwIDAwMDAwIG4gCjAwMDAwMDA3MzEgMDAwMDAgbiAKMDAwMDAwMDc5
+MCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxiYjU3ZDYyZmI4MTQ4MDA1Zjc0Y2VjZjM1MmY1
+MzliMT48YmI1N2Q2MmZiODE0ODAwNWY3NGNlY2YzNTJmNTM5YjE+XQolIFJlcG9ydExhYiBnZW5l
+cmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDUgMCBSCi9S
+b290IDQgMCBSCi9TaXplIDgKPj4Kc3RhcnR4cmVmCjEyMTAKJSVFT0YK
+
+--===============7088144202196464437==--

@@ -1,0 +1,15 @@
+{
+  "_note": "Titles that start a new document inside one combined PDF (services: documents/pdf_split.py). Compared with the capital letters of a page's first lines, spaces removed ('C O M M E R C I A L  I N V O I C E' matches). A page with no title continues the document before it. Only generic titles belong here, never a company, number or layout.",
+  "title_lines": 10,
+  "title_max_chars": 60,
+  "titles": [
+    {"label": "Commercial Invoice", "match": ["COMMERCIALINVOICE", "TAXINVOICE"]},
+    {"label": "Packing List", "match": ["PACKINGLIST", "PACKINGSLIP"]},
+    {"label": "Bill of Lading", "match": ["BILLOFLADING"]},
+    {"label": "Air Waybill", "match": ["AIRWAYBILL", "AIRWAYBILL"]},
+    {"label": "Certificate of Origin", "match": ["CERTIFICATEOFORIGIN"]},
+    {"label": "Insurance Certificate", "match": ["INSURANCECERTIFICATE", "CERTIFICATEOFINSURANCE"]},
+    {"label": "Proforma Invoice", "match": ["PROFORMAINVOICE"]},
+    {"label": "Purchase Order", "match": ["PURCHASEORDER"]}
+  ]
+}

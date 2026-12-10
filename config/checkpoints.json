@@ -1,0 +1,117 @@
+{
+  "_note": "Checkpoints of the import-clearance agent. Each checkpoint has use cases (sections). Nothing here is a rate or a guessed value: a fixed value that is empty means 'not configured' and the report asks for it.",
+  "checkpoints": [
+    {
+      "id": "DOCUMENT_VERIFICATION",
+      "name": "Document Verification",
+      "purpose": "Verify the shipping documents against the Commercial Invoice and the Packing List before customs clearance.",
+      "shipment_types": {
+        "AIR": {
+          "label": "Air shipment",
+          "transport_documents": [
+            "MAWB",
+            "HAWB"
+          ],
+          "base_documents": [
+            "COMMERCIAL_INVOICE",
+            "PACKING_LIST"
+          ]
+        },
+        "SEA": {
+          "label": "Sea shipment",
+          "transport_documents": [
+            "BILL_OF_LADING_MASTER",
+            "BILL_OF_LADING_HOUSE"
+          ],
+          "base_documents": [
+            "COMMERCIAL_INVOICE",
+            "PACKING_LIST"
+          ]
+        }
+      },
+      "use_cases": [
+        {
+          "id": "MANDATORY_RULES",
+          "name": "Mandatory Verification Rules",
+          "rules": [
+            "CAR_NO",
+            "NET_GROSS",
+            "TRANSPORT_MATCH",
+            "INVOICE_PL_GROSS"
+          ]
+        },
+        {
+          "id": "INVOICE_DOCUMENT",
+          "name": "Invoice Document",
+          "rules": [
+            "INVOICE_VS_PL (invoice date, invoice number, line items, quantity against the packing list)",
+            "TERMS (shipment terms shown)",
+            "TOTAL (total calculated from the lines and compared with the invoice total)"
+          ]
+        },
+        {
+          "id": "PACKING_LIST_CHECKS",
+          "name": "Packing List",
+          "rules": [
+            "PL_CALC (gross weight, net weight, quantity, packages and line items calculated column by column and shown with the stated totals)"
+          ]
+        },
+        {
+          "id": "BILL_OF_LADING_CHECKS",
+          "name": "Bill of Lading",
+          "rules": [
+            "BL_CHECKS (gross weight and packages against the packing list; freight collect or prepaid, HSN code, port of loading and port of discharge shown; the place of delivery / final place of destination is shown only when stated and may differ from the port of discharge)"
+          ]
+        },
+        {
+          "id": "AIR_WAYBILL_CHECKS",
+          "name": "Air Waybill",
+          "rules": [
+            "AWB_CHECKS (MAWB and HAWB: gross weight and packages against the packing list; freight collect or prepaid, HSN code, airport of departure and airport of destination shown; a difference on a master is a point to confirm)"
+          ]
+        },
+        {
+          "id": "SHIPMENT_DATES",
+          "name": "Shipment Date Validation"
+        },
+        {
+          "id": "HSN_CODES",
+          "name": "HSN Code Verification"
+        }
+      ]
+    }
+  ],
+  "fixed_values": {
+    "_note": "Owner 2026-12-08: the Car No. on a master air waybill is fixed PER PARTY (the consignee named on the MAWB). One entry per party; a consignee with no entry is reported as 'not configured', never guessed.",
+    "MAWB_CAR_NO_BY_CONSIGNEE": [
+      {
+        "party": "MAYURI ASSOCIATES",
+        "car_no": "AAEFM1365LCNHYD4"
+      }
+    ]
+  },
+  "date_fields": {
+    "shipment_date": [
+      "SHIPMENT_DATE"
+    ],
+    "bl_on_board_date": [
+      "ON_BOARD_DATE"
+    ],
+    "awb_on_board_date": [
+      "FLIGHT_DATE"
+    ],
+    "awb_date": [
+      "AWB_DATE",
+      "EXECUTED_DATE"
+    ],
+    "invoice_date": [
+      "INVOICE_DATE"
+    ]
+  },
+  "transport_labels": {
+    "MAWB": "master air waybill (MAWB)",
+    "HAWB": "house air waybill (HAWB)",
+    "BILL_OF_LADING_MASTER": "master bill of lading (MBL)",
+    "BILL_OF_LADING_HOUSE": "house bill of lading (HBL)"
+  }
+}

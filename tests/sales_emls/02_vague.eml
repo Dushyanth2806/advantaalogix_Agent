@@ -1,0 +1,18 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: Fwd: Interested in your services
+Message-ID: <l2@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Lead from the expo.
+
+---------- Forwarded message ----------
+From: Meena <meena@brightfoods.example>
+
+Hello, we export spices and are looking for a reliable forwarder. Can you hel=
+p us ship to Dubai? Thanks, Meena, Bright Foods

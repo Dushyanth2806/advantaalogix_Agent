@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-07",
+  "comment": "Which details a sales enquiry needs before it can be handed to the booking team. Structure only; no rate or price is stored. The employee can change this list.",
+  "fields": [
+    {"key": "customer_name", "label": "Customer (company) name", "ask": "the company name"},
+    {"key": "contact_email", "label": "Customer contact email", "ask": "a contact name and email address"},
+    {"key": "origin", "label": "Origin (where the cargo is picked up or loaded)", "ask": "where the cargo will be picked up or loaded"},
+    {"key": "destination", "label": "Destination", "ask": "where the cargo has to be delivered"},
+    {"key": "goods", "label": "Goods (what is being shipped)", "ask": "what goods are being shipped"},
+    {"key": "transport_mode", "label": "Mode (air or sea)", "ask": "whether it is by air or by sea"},
+    {"key": "quantity", "label": "Quantity (weight, volume, packages or containers)", "ask": "the weight, volume, number of packages or the container type and number"},
+    {"key": "ready_date", "label": "Cargo ready date or timeline", "ask": "when the cargo will be ready or when it is needed"},
+    {"key": "incoterm", "label": "Terms (for example EXW or FOB)", "ask": "the shipping terms (for example EXW or FOB)"}
+  ]
+}

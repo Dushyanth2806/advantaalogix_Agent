@@ -1,0 +1,18 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: Fwd: Payment and new bank account
+Message-ID: <s2@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+FYI from a customer.
+
+---------- Forwarded message ----------
+From: Accounts <accounts@othertraders.example>
+
+Hello, we paid invoice INV-2031 yesterday. Please confirm you received it. Al=
+so please update our records with our new bank account for refunds.

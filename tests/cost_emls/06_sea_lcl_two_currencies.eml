@@ -1,0 +1,17 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: LCL FOB cost
+Message-ID: <c6@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Sea freight LCL, FOB Qingdao. 14 cartons, 3.2 CBM, gross weight 1,950 kg.
+Ocean freight USD 65 per W/M
+BAF USD 9 per W/M
+CFS charges INR 1,200 per CBM
+Delivery order INR 2,500 per BL
+Exchange rate for this shipment: 1 USD = 83.25 INR.

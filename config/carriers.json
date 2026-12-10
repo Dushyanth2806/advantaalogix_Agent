@@ -1,0 +1,73 @@
+{
+  "version": "2026-12-05",
+  "rule": "Follow the carrier named by the BL number on the bill or booking. Open only that carrier's website for one shipment. Never open all of them. Stop on CAPTCHA or login; never bypass.",
+  "carriers": [
+    {
+      "carrier": "CONCOR",
+      "aliases": [
+        "Container Corporation of India",
+        "CONCOR"
+      ],
+      "mode": "rail/sea",
+      "tracking_url": "https://www.concorindia.co.in/track-n-trace?lang=en",
+      "verified_on_page": true
+    },
+    {
+      "carrier": "Interasia",
+      "aliases": [
+        "Interasia Lines",
+        "Inter Asia"
+      ],
+      "mode": "sea",
+      "tracking_url": "https://www.interasia.cc/Service/Form?servicetype=0",
+      "verified_on_page": true,
+      "notes": "Service form page. Confirm the tracking option is available before reporting a result."
+    },
+    {
+      "carrier": "Maersk",
+      "aliases": [
+        "Maersk Line",
+        "Maersk"
+      ],
+      "mode": "sea",
+      "tracking_url": "https://www.maersk.com/tracking/parcel",
+      "verified_on_page": true,
+      "notes": "Parcel tracking page. For ocean BL or container tracking confirm the page accepts the reference."
+    },
+    {
+      "carrier": "CMA CGM",
+      "aliases": [
+        "CMA-CGM",
+        "CMA CGM Group"
+      ],
+      "mode": "sea",
+      "tracking_url": "https://www.cma-cgm.com/ebusiness/tracking",
+      "verified_on_page": true
+    },
+    {
+      "carrier": "Wan Hai",
+      "aliases": [
+        "Wan Hai Lines",
+        "WanHai"
+      ],
+      "mode": "sea",
+      "tracking_url": "https://www.wanhai.com/views/cargo_track_v2/tracking_query.xhtml",
+      "verified_on_page": true
+    },
+    {
+      "carrier": "IndiGo Cargo",
+      "aliases": [
+        "IndiGo",
+        "6E Cargo",
+        "IndiGo CarGo"
+      ],
+      "mode": "air",
+      "tracking_url": "https://cargo.goindigo.in",
+      "verified_on_page": false,
+      "notes": "Air waybill, 11 digits (prefix 312 is reported by third-party sites, not confirmed). Not yet verified on the page: until it is, report 'Unable to verify' and give the link.",
+      "flight_prefixes": [
+        "6E"
+      ]
+    }
+  ]
+}

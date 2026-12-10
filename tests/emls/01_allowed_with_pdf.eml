@@ -1,0 +1,26 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: Documents for shipment ABC-1
+Message-ID: <s01@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5657874778572755609=="
+
+--===============5657874778572755609==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please verify the attached documents for the air import.
+
+--===============5657874778572755609==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice_sample.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJSBzeW50aGV0aWMgdGVzdCBmaWxlLCBub3QgYSByZWFsIGRvY3VtZW50CiUlRU9G
+Cg==
+
+--===============5657874778572755609==--

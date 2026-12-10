@@ -1,0 +1,74 @@
+{
+  "version": "2026-12-07",
+  "comment": "Structure only. NO rate, charge amount, GST rate or exchange rate is stored here: every number comes from the sender's email. The 'typical' lists only decide which lines to ask the sender about ('Not quoted in your email'); they never add a cost.",
+
+  "modes": {
+    "AIR-EXW": "Air import, Ex Works",
+    "AIR-FOB": "Air import, FOB",
+    "SEA-FCL-EXW": "Sea import, full container, Ex Works",
+    "SEA-FCL-FOB": "Sea import, full container, FOB",
+    "SEA-LCL-EXW": "Sea import, shared container, Ex Works",
+    "SEA-LCL-FOB": "Sea import, shared container, FOB"
+  },
+
+  "sections": ["Origin", "Freight", "Destination", "Other"],
+
+  "origin_required": [
+    {"role": "ORIGIN_TRANSPORT", "label": "origin transportation (pickup to the port or airport)"},
+    {"role": "ORIGIN_CLEARANCE", "label": "origin customs clearance (export clearance)"}
+  ],
+
+  "typical": {
+    "AIR": {
+      "Freight": [
+        {"label": "air freight", "keywords": ["air freight", "freight"]},
+        {"label": "fuel surcharge (FSC)", "keywords": ["fuel", "fsc"]},
+        {"label": "security surcharge (SSC)", "keywords": ["security", "ssc"]},
+        {"label": "airline charges", "keywords": ["airline", "awb fee", "awb charge", "airway bill"]}
+      ],
+      "Destination": [
+        {"label": "delivery order", "keywords": ["delivery order", "d/o", "do charge"]},
+        {"label": "airport cargo handling", "keywords": ["handling", "terminal", "cargo"]},
+        {"label": "destination documentation", "keywords": ["documentation", "docs"]},
+        {"label": "destination customs clearance", "keywords": ["customs clearance", "clearance"]},
+        {"label": "delivery transportation", "keywords": ["delivery", "transport", "trucking", "cartage", "haulage"]}
+      ]
+    },
+    "SEA-FCL": {
+      "Freight": [
+        {"label": "ocean freight", "keywords": ["ocean freight", "sea freight", "freight"]},
+        {"label": "bunker or currency surcharge (BAF, EBS, PSS)", "keywords": ["baf", "ebs", "pss", "bunker", "surcharge", "caf"]}
+      ],
+      "Destination": [
+        {"label": "delivery order", "keywords": ["delivery order", "d/o", "do charge"]},
+        {"label": "terminal handling", "keywords": ["thc", "terminal handling", "handling"]},
+        {"label": "destination documentation", "keywords": ["documentation", "docs"]},
+        {"label": "destination customs clearance", "keywords": ["customs clearance", "clearance"]},
+        {"label": "delivery transportation", "keywords": ["delivery", "transport", "trucking", "haulage"]}
+      ]
+    },
+    "SEA-LCL": {
+      "Freight": [
+        {"label": "ocean freight", "keywords": ["ocean freight", "sea freight", "freight"]},
+        {"label": "surcharges", "keywords": ["baf", "ebs", "pss", "bunker", "surcharge", "caf"]}
+      ],
+      "Destination": [
+        {"label": "delivery order", "keywords": ["delivery order", "d/o", "do charge"]},
+        {"label": "CFS charges", "keywords": ["cfs", "container freight station", "handling"]},
+        {"label": "destination documentation", "keywords": ["documentation", "docs"]},
+        {"label": "destination customs clearance", "keywords": ["customs clearance", "clearance"]},
+        {"label": "delivery transportation", "keywords": ["delivery", "transport", "trucking", "haulage"]}
+      ]
+    }
+  },
+
+  "at_actuals_keywords": ["detention", "demurrage", "storage", "warehousing", "duty", "igst", "customs duty"],
+
+  "lcl_minimum_revenue_ton": "1",
+
+  "required_facts": {
+    "AIR": ["gross weight", "package sizes or the chargeable weight"],
+    "SEA-FCL": ["number and type of containers"],
+    "SEA-LCL": ["volume (CBM) or the package sizes", "gross weight"]
+  }
+}

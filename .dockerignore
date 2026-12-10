@@ -1,0 +1,12 @@
+.venv/
+.git/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+data/
+secrets/
+tests/fixtures/documents/
+docs/
+.claude/
+*.db

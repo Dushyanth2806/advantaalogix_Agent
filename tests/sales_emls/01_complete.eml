@@ -1,0 +1,19 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@example.com;
+ spf=pass smtp.mailfrom=example.com; dmarc=pass header.from=example.com
+From: Sender <owner@example.com>
+To: agent@example.org
+Subject: Fwd: Shipping enquiry
+Message-ID: <l1@example.com>
+Date: Fri, 04 Dec 2026 09:00:00 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+New lead, please follow up.
+
+---------- Forwarded message ----------
+From: Ravi <ravi@gadgetsco.example>
+
+Hi, Gadgetsco Pvt Ltd here. We want to ship 12 pallets of electronic goods fr=
+om Shenzhen to Chennai by sea freight, FOB terms. Cargo will be ready by 10-J=
+an-2027. Please also arrange customs clearance. Regards, Ravi

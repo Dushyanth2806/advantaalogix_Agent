@@ -1,0 +1,188 @@
+{
+  "version": "2026-12-05",
+  "comment": "Generic rules. Nothing here names a customer, a supplier or a value from the sample documents. Change the rules here, not in code.",
+
+  "concepts": {
+    "importer_name":   {"kind": "NAME", "group": "parties", "label": "importer or customer name", "fields": ["CONSIGNEE", "BUYER", "INSURED", "ORDERING_CUSTOMER"], "priority": ["HAWB", "BILL_OF_LADING_HOUSE", "PURCHASE_ORDER", "COMMERCIAL_INVOICE"], "why": "customs and the bank can reject documents whose party names differ from the import record"},
+    "exporter_name":   {"kind": "NAME", "group": "parties", "label": "supplier or shipper name", "fields": ["SHIPPER", "SELLER", "BENEFICIARY"], "priority": ["COMMERCIAL_INVOICE", "PURCHASE_ORDER"], "why": "the supplier named on the invoice, the waybill and the payment should be the same, or the difference explained"},
+    "importer_address": {"kind": "ADDRESS", "group": "parties", "label": "importer or customer address", "fields": ["CONSIGNEE_ADDRESS", "BUYER_ADDRESS", "INSURED_ADDRESS"], "priority": ["HAWB", "BILL_OF_LADING_HOUSE"], "why": "delivery and customs records use the address on the import documents"},
+    "exporter_address": {"kind": "ADDRESS", "group": "parties", "label": "supplier address", "fields": ["SHIPPER_ADDRESS", "SELLER_ADDRESS", "BENEFICIARY_ADDRESS"], "priority": ["COMMERCIAL_INVOICE", "PURCHASE_ORDER"], "why": "the supplier's address should read the same on every document"},
+
+    "gstin":           {"kind": "ID", "group": "identifiers", "label": "GSTIN", "fields": ["GSTIN"], "priority": [], "why": "a different tax number points to a different company"},
+    "iec":             {"kind": "ID", "group": "identifiers", "label": "Importer Exporter Code", "fields": ["IEC"], "priority": [], "why": "customs matches the importer by this code"},
+    "hawb_no":         {"kind": "ID", "group": "identifiers", "label": "house air waybill number", "fields": ["HAWB_NO"], "priority": ["HAWB"], "why": "documents quoting different house waybill numbers cannot be matched to one shipment"},
+    "mawb_no":         {"kind": "ID", "group": "identifiers", "label": "master air waybill number", "fields": ["MAWB_NO"], "priority": ["MAWB"], "why": "the airline tracks the shipment by the master waybill number"},
+    "bl_no":           {"kind": "ID", "group": "identifiers", "label": "bill of lading number", "fields": ["BL_NO"], "priority": ["BILL_OF_LADING_HOUSE"], "why": "the shipping line releases cargo against the bill of lading number"},
+    "invoice_no":      {"kind": "ID", "group": "identifiers", "label": "invoice number", "fields": ["INVOICE_NO"], "priority": ["COMMERCIAL_INVOICE"], "why": "customs, insurance and the bank all quote the invoice number"},
+    "po_no":           {"kind": "ID", "group": "identifiers", "label": "purchase order number", "fields": ["PO_NO"], "priority": ["PURCHASE_ORDER"], "why": "the order number links the invoice and the payment to the order"},
+    "flight_no":       {"kind": "ID", "group": "routing", "label": "flight number", "fields": ["FLIGHT_NO"], "priority": ["MAWB"], "why": "the flight should be the same on every document"},
+    "vessel":          {"kind": "NAME", "group": "routing", "label": "vessel name", "fields": ["VESSEL"], "priority": ["BILL_OF_LADING_HOUSE"], "why": "the vessel should be the same on the house and master bills"},
+    "voyage_no":       {"kind": "ID", "group": "routing", "label": "voyage number", "fields": ["VOYAGE_NO"], "priority": ["BILL_OF_LADING_HOUSE"], "why": "the voyage should be the same on the house and master bills"},
+
+    "goods_description": {"kind": "TEXT", "group": "goods", "label": "description of goods", "fields": ["GOODS_DESCRIPTION"], "priority": ["COMMERCIAL_INVOICE"], "why": "customs compares the goods described on the transport and commercial documents"},
+    "packages":        {"kind": "COUNT", "group": "goods", "label": "number of packages", "fields": ["PACKAGES"], "priority": ["PACKING_LIST"], "why": "the package count should match the packing list"},
+    "gross_weight":    {"kind": "WEIGHT", "group": "goods", "label": "gross weight", "fields": ["GROSS_WEIGHT"], "priority": ["PACKING_LIST"], "why": "the weight on the waybill or bill should match the packing list"},
+    "volume":          {"kind": "VOLUME", "group": "goods", "label": "volume", "fields": ["VOLUME"], "priority": ["PACKING_LIST"], "why": "volume affects the chargeable weight and the freight"},
+    "chargeable_weight": {"kind": "WEIGHT", "group": "goods", "label": "chargeable weight", "fields": ["CHARGEABLE_WEIGHT"], "priority": ["MAWB"], "why": "freight is charged on the chargeable weight"},
+    "hsn_code":        {"kind": "CODE", "group": "goods", "label": "HSN code", "fields": ["HSN_CODE"], "priority": ["COMMERCIAL_INVOICE"], "why": "customs duty depends on the HSN code"},
+
+    "invoice_total":   {"kind": "MONEY", "group": "money", "label": "invoice total", "fields": ["INVOICE_TOTAL"], "priority": ["COMMERCIAL_INVOICE"], "why": "the amount should be the same wherever the invoice total is quoted"},
+    "currency":        {"kind": "CURRENCY", "group": "money", "label": "currency", "fields": ["CURRENCY"], "priority": ["COMMERCIAL_INVOICE"], "why": "a different currency changes every amount"},
+    "freight_terms":   {"kind": "TEXT", "group": "money", "label": "freight terms (prepaid or collect)", "fields": ["FREIGHT_TERMS"], "priority": ["HAWB"], "why": "the freight terms decide who pays the freight"},
+    "freight_currency": {"kind": "CURRENCY", "group": "money", "label": "freight currency", "fields": ["FREIGHT_CURRENCY"], "priority": ["MAWB"], "why": "a different currency changes the freight amount"},
+    "incoterms":       {"kind": "TEXT", "group": "money", "label": "terms of delivery (Incoterms)", "fields": ["INCOTERMS"], "priority": ["COMMERCIAL_INVOICE", "PURCHASE_ORDER"], "why": "the terms decide which party pays for freight and insurance"},
+
+    "awb_date":        {"kind": "DATE", "group": "dates", "label": "air waybill date", "fields": ["AWB_DATE", "EXECUTED_DATE"], "priority": ["MAWB", "HAWB"], "why": "documents quoting different waybill dates look like different shipments"},
+    "invoice_date":    {"kind": "DATE", "group": "dates", "label": "invoice date", "fields": ["INVOICE_DATE"], "priority": ["COMMERCIAL_INVOICE"], "why": "the invoice date should be quoted correctly everywhere"},
+    "po_date":         {"kind": "DATE", "group": "dates", "label": "purchase order date", "fields": ["PO_DATE"], "priority": ["PURCHASE_ORDER"], "why": "the order date should be quoted correctly everywhere"},
+    "shipment_date":   {"kind": "DATE", "group": "dates", "label": "shipment date", "fields": ["SHIPMENT_DATE", "ON_BOARD_DATE"], "priority": ["BILL_OF_LADING_HOUSE", "COMMERCIAL_INVOICE"], "why": "the shipment date should agree between documents"},
+
+    "port_of_loading": {"kind": "TEXT", "group": "routing", "label": "port or airport of loading", "fields": ["PORT_OF_LOADING", "AIRPORT_DEPARTURE"], "priority": ["MAWB", "BILL_OF_LADING_MASTER"], "why": "the loading point should agree between documents"},
+    "port_of_discharge": {"kind": "TEXT", "group": "routing", "label": "port or airport of discharge", "fields": ["PORT_OF_DISCHARGE", "AIRPORT_DESTINATION"], "priority": ["MAWB", "BILL_OF_LADING_MASTER"], "why": "the destination should agree between documents"},
+    "carrier":         {"kind": "NAME", "group": "routing", "label": "carrier", "fields": ["CARRIER"], "priority": ["BILL_OF_LADING_HOUSE"], "why": "the carrier decides which website shows the tracking"},
+    "container_type":  {"kind": "TEXT", "group": "goods", "label": "container type", "fields": ["CONTAINER_TYPE"], "priority": ["BILL_OF_LADING_HOUSE"], "why": "the container type decides the freight charged"},
+    "originals_count": {"kind": "COUNT", "group": "routing", "label": "number of original bills", "fields": ["ORIGINALS_COUNT"], "priority": ["BILL_OF_LADING_HOUSE"], "why": "the number of originals decides how the cargo is released"}
+  },
+
+  "severity": {
+    "NAME":    {"IDENTICAL": null, "FORMAT_ONLY": "MINOR", "TYPO": "IMPORTANT", "SHORTENED": "IMPORTANT", "DIFFERENT": "IMPORTANT"},
+    "ADDRESS": {"FORMAT_ONLY": "MINOR", "DIGITS_ONLY": "MINOR", "TYPO": "MINOR", "SHORTENED": "MINOR", "DIFFERENT": "IMPORTANT"},
+    "TEXT":    {"SHORTENED": "MINOR"},
+    "CURRENCY": {"DIFFERENT": "IMPORTANT"},
+    "ID":      {"SHORTENED": "MINOR"},
+    "default": "IMPORTANT",
+    "overrides": {"po_date": "MINOR", "originals_count": "MINOR", "container_type": "MINOR", "partial_shipment": "MINOR"}
+  },
+
+  "usually_normal": [
+    {"concept": "importer_name", "doc_types": ["MAWB", "HAWB"], "reason": "the master waybill usually names the consolidator or agent as consignee, and the house waybill names the importer"},
+    {"concept": "importer_name", "doc_types": ["BILL_OF_LADING_MASTER", "BILL_OF_LADING_HOUSE"], "reason": "the master bill usually names the shipping agent as consignee, and the house bill names the importer"},
+    {"concept": "importer_name", "doc_types": ["MAWB", "COMMERCIAL_INVOICE"], "reason": "the master waybill usually names the consolidator or agent as consignee, not the importer"},
+    {"concept": "importer_name", "doc_types": ["BILL_OF_LADING_MASTER", "COMMERCIAL_INVOICE"], "reason": "the master bill usually names the shipping agent as consignee, not the importer"},
+    {"concept": "exporter_name", "doc_types": ["MAWB", "HAWB"], "reason": "the master waybill usually names the shipping agent, and the house waybill names the actual supplier"},
+    {"concept": "exporter_name", "doc_types": ["BILL_OF_LADING_MASTER", "BILL_OF_LADING_HOUSE"], "reason": "the master bill and the house bill often name different shippers when a forwarder or agent is involved"},
+    {"concept": "exporter_name", "doc_types": ["HAWB", "COMMERCIAL_INVOICE"], "reason": "this is usual when the goods ship from a group company's warehouse"},
+    {"concept": "exporter_name", "doc_types": ["MAWB", "COMMERCIAL_INVOICE"], "reason": "the master waybill usually names the shipping agent, not the seller"},
+    {"concept": "exporter_name", "doc_types": ["BILL_OF_LADING_HOUSE", "COMMERCIAL_INVOICE"], "reason": "the shipper on a bill can be a trading or group company other than the seller"},
+    {"concept": "exporter_name", "doc_types": ["BILL_OF_LADING_MASTER", "COMMERCIAL_INVOICE"], "reason": "the shipper on a master bill is often a forwarder or agent"},
+    {"concept": "importer_name", "doc_types": ["MAWB", "*"], "reason": "the master waybill usually names the consolidator or agent as consignee, not the importer"},
+    {"concept": "importer_name", "doc_types": ["BILL_OF_LADING_MASTER", "*"], "reason": "the master bill usually names the shipping agent as consignee, not the importer"},
+    {"concept": "exporter_name", "doc_types": ["HAWB", "*"], "reason": "the shipper on a house waybill can be a group company or forwarder other than the supplier, for example when the goods ship from a group company's warehouse"},
+    {"concept": "exporter_name", "doc_types": ["MAWB", "*"], "reason": "the master waybill usually names the shipping agent, not the supplier"},
+    {"concept": "exporter_name", "doc_types": ["BILL_OF_LADING_HOUSE", "*"], "reason": "the shipper on a house bill can be a trading or group company other than the supplier"},
+    {"concept": "exporter_name", "doc_types": ["BILL_OF_LADING_MASTER", "*"], "reason": "the shipper on a master bill is often a forwarder or agent"},
+    {"concept": "importer_address", "doc_types": ["MAWB", "*"], "reason": "the master waybill usually shows the consolidator or agent, not the importer"},
+    {"concept": "importer_address", "doc_types": ["BILL_OF_LADING_MASTER", "*"], "reason": "the master bill usually shows the shipping agent, not the importer"},
+    {"concept": "exporter_address", "doc_types": ["HAWB", "*"], "reason": "the house waybill can show a group company or forwarder instead of the supplier"},
+    {"concept": "exporter_address", "doc_types": ["MAWB", "*"], "reason": "the master waybill usually shows the shipping agent, not the supplier"},
+    {"concept": "exporter_address", "doc_types": ["BILL_OF_LADING_HOUSE", "*"], "reason": "the shipper on a house bill can be a trading or group company other than the supplier"},
+    {"concept": "exporter_address", "doc_types": ["BILL_OF_LADING_MASTER", "*"], "reason": "the shipper on a master bill is often a forwarder or agent"},
+    {"concept": "freight_terms", "doc_types": ["MAWB", "HAWB"], "reason": "freight prepaid on the master and collect on the house is usual: the agent pays the airline and collects from the importer"},
+    {"concept": "carrier", "doc_types": ["MAWB", "HAWB"], "reason": "the master waybill names the airline, while the house waybill is issued by the forwarder or agent, who is named at the top of it"},
+    {"concept": "freight_currency", "doc_types": ["MAWB", "HAWB"], "reason": "the master waybill and the house waybill are often priced in different currencies"},
+    {"concept": "container_type", "doc_types": ["BILL_OF_LADING_HOUSE", "BILL_OF_LADING_MASTER"], "reason": "the same container type is often written in different codes (for example 40'HQ and 40SD96)"},
+    {"concept": "originals_count", "doc_types": ["BILL_OF_LADING_HOUSE", "BILL_OF_LADING_MASTER"], "reason": "the house bill is usually issued in originals, and the master bill is often a non-negotiable copy"}
+  ],
+
+  "rating_overrides": [
+    {"concept": "carrier", "doc_types": ["BILL_OF_LADING_HOUSE", "BILL_OF_LADING_MASTER"], "rating": "UNABLE_TO_DETERMINE", "reason": "the house and master bills name different carrier companies; the carrier named on the bill is followed and must be confirmed"},
+    {"concept": "goods_description", "doc_types": ["*", "*"], "rating": "UNABLE_TO_DETERMINE", "reason": "descriptions written differently need a person to confirm they describe the same goods"},
+    {"concept": "port_of_loading", "doc_types": ["*", "*"], "rating": "UNABLE_TO_DETERMINE", "only_relations": ["DIFFERENT"], "reason": "ports and airports are written in different ways (codes, city names, countries); a person should confirm they mean the same place"},
+    {"concept": "port_of_discharge", "doc_types": ["*", "*"], "rating": "UNABLE_TO_DETERMINE", "only_relations": ["DIFFERENT"], "reason": "ports and airports are written in different ways (codes, city names, countries); a person should confirm they mean the same place"}
+  ],
+
+  "never_compare": [
+    {"concept": "bl_no", "doc_types": ["BILL_OF_LADING_HOUSE", "BILL_OF_LADING_MASTER"]},
+    {"concept": "currency", "doc_types": ["MAWB", "*"]},
+    {"concept": "currency", "doc_types": ["HAWB", "*"]},
+    {"concept": "currency", "doc_types": ["BILL_OF_LADING_HOUSE", "*"]},
+    {"concept": "currency", "doc_types": ["BILL_OF_LADING_MASTER", "*"]},
+    {"concept": "currency", "doc_types": ["FREIGHT_CERTIFICATE", "*"]},
+    {"concept": "hsn_code", "doc_types": ["INSURANCE_POLICY", "*"]}
+  ],
+
+  "not_verified_types": ["RATE_QUOTATION", "BOOKING_DETAILS", "BANK_STATEMENT"],
+
+  "doc_order": ["PURCHASE_ORDER", "COMMERCIAL_INVOICE", "PACKING_LIST", "TECHNICAL_WRITEUP", "MAWB", "HAWB", "BILL_OF_LADING_MASTER", "BILL_OF_LADING_HOUSE", "DELIVERY_NOTE", "CERTIFICATE_OF_CONFORMITY", "FREIGHT_CERTIFICATE", "INSURANCE_POLICY", "PAYMENT_ADVICE", "BANK_STATEMENT", "OTHER"],
+
+  "presence_pairs": [
+    {"concept": "partial_shipment", "field": "PARTIAL_SHIPMENT", "label": "the words 'partial shipment'", "doc_types": ["BILL_OF_LADING_HOUSE", "BILL_OF_LADING_MASTER"], "why": "the house and master bills should say the same about partial shipment"}
+  ],
+
+  "expected_fields": {
+    "COMMERCIAL_INVOICE": [["INVOICE_NO", "IMPORTANT"], ["INVOICE_DATE", "IMPORTANT"], ["SELLER", "IMPORTANT"], ["BUYER", "IMPORTANT"], ["INVOICE_TOTAL", "IMPORTANT"], ["CURRENCY", "MINOR"]],
+    "PACKING_LIST": [["PACKAGES", "IMPORTANT"], ["GROSS_WEIGHT", "IMPORTANT"]],
+    "PURCHASE_ORDER": [["PO_NO", "IMPORTANT"], ["PO_DATE", "IMPORTANT"], ["PO_TOTAL", "IMPORTANT"]],
+    "HAWB": [["SHIPPER", "IMPORTANT"], ["CONSIGNEE", "IMPORTANT"], ["GROSS_WEIGHT", "IMPORTANT"], ["PACKAGES", "IMPORTANT"], ["FREIGHT_TERMS", "MINOR"]],
+    "MAWB": [["SHIPPER", "IMPORTANT"], ["CONSIGNEE", "IMPORTANT"], ["GROSS_WEIGHT", "IMPORTANT"], ["PACKAGES", "IMPORTANT"], ["FREIGHT_TERMS", "MINOR"]],
+    "BILL_OF_LADING_HOUSE": [["SHIPPER", "IMPORTANT"], ["CONSIGNEE", "IMPORTANT"], ["GSTIN", "IMPORTANT"], ["IEC", "IMPORTANT"]],
+    "BILL_OF_LADING_MASTER": [["SHIPPER", "IMPORTANT"], ["CONSIGNEE", "IMPORTANT"]],
+    "INSURANCE_POLICY": [["POLICY_NO", "IMPORTANT"], ["INSURED", "IMPORTANT"], ["SUM_INSURED", "IMPORTANT"], ["VESSEL_OR_FLIGHT", "IMPORTANT"], ["TRANSPORT_DOC_NO", "IMPORTANT"], ["INVOICE_NO", "IMPORTANT"]],
+    "PAYMENT_ADVICE": [["PAYMENT_AMOUNT", "IMPORTANT"], ["VALUE_DATE", "IMPORTANT"], ["BENEFICIARY", "IMPORTANT"]]
+  },
+
+  "sequence_rules": [
+    {"id": "cover_starts_after_shipment", "first": ["POLICY_START_DATE"], "then": ["SHIPMENT_DATE", "FLIGHT_DATE", "ON_BOARD_DATE", "EXECUTED_DATE"], "severity": "IMPORTANT", "title": "The insurance cover starts after the goods had already left", "why": "a loss before the cover starts is not covered"},
+    {"id": "po_before_invoice", "first": ["PO_DATE"], "then": ["INVOICE_DATE"], "severity": "MINOR", "title": "The purchase order is dated after the invoice", "why": "an invoice is normally raised after the order"},
+    {"id": "quotation_far_before_po", "first": ["QUOTATION_DATE"], "then": ["PO_DATE"], "max_gap_days": 365, "severity": "MINOR", "title": "The quotation quoted on the purchase order is more than a year older than the order", "why": "this may be a typing mistake in the year"},
+    {"id": "invoice_before_shipment", "first": ["INVOICE_DATE"], "then": ["SHIPMENT_DATE", "ON_BOARD_DATE", "FLIGHT_DATE"], "severity": "MINOR", "title": "The commercial invoice is dated after the goods were shipped", "why": "an invoice is normally raised on or before the shipping date"},
+    {"id": "validity_expired", "first": ["SHIPMENT_DATE", "INVOICE_DATE"], "then": ["VALIDITY_DATE"], "severity": "IMPORTANT", "title": "A validity date had already passed when the shipment or invoice was dated", "why": "a document that has expired may not be accepted"}
+  ],
+
+  "required_documents": {
+    "AIR": ["COMMERCIAL_INVOICE", "PACKING_LIST"],
+    "SEA": ["COMMERCIAL_INVOICE", "PACKING_LIST"]
+  },
+  "mode_signals": {
+    "AIR": ["HAWB", "MAWB"],
+    "SEA": ["BILL_OF_LADING_HOUSE", "BILL_OF_LADING_MASTER"]
+  },
+  "references_other_documents": [
+    {"doc_types": ["TECHNICAL_WRITEUP", "INSURANCE_POLICY", "PAYMENT_ADVICE", "FREIGHT_CERTIFICATE"], "field": "INVOICE_NO", "needs": "COMMERCIAL_INVOICE", "label": "commercial invoice"}
+  ],
+
+  "draft_words": ["draft"],
+  "draft_checkpoint": [
+    {"concept": "exporter_name", "confirm_only": false},
+    {"concept": "importer_name", "confirm_only": false},
+    {"concept": "goods_description", "confirm_only": true},
+    {"concept": "packages", "confirm_only": false},
+    {"concept": "gross_weight", "confirm_only": false},
+    {"concept": "volume", "confirm_only": false},
+    {"concept": "port_of_loading", "confirm_only": true},
+    {"concept": "port_of_discharge", "confirm_only": true}
+  ],
+  "freight_by_document": {
+    "_note": "Owner rule 2026-12-08: the master air waybill and the master bill of lading say freight PREPAID; the house air waybill and the house bill of lading say freight COLLECT. A document that says the other is an error.",
+    "MAWB": "PREPAID",
+    "BILL_OF_LADING_MASTER": "PREPAID",
+    "HAWB": "COLLECT",
+    "BILL_OF_LADING_HOUSE": "COLLECT"
+  },
+  "fob_checklist": {
+    "incoterms": ["FOB"],
+    "expected": [
+      {"doc_type": "MAWB", "field": "FREIGHT_TERMS", "value": "PREPAID", "why": "for an air import on FOB terms the master waybill should say freight prepaid"},
+      {"doc_type": "HAWB", "field": "FREIGHT_TERMS", "value": "COLLECT", "why": "for an air import on FOB terms the house waybill should say freight collect"}
+    ]
+  },
+
+  "doc_labels": {
+    "COMMERCIAL_INVOICE": "commercial invoice", "PACKING_LIST": "packing list", "PURCHASE_ORDER": "purchase order",
+    "HAWB": "house air waybill", "MAWB": "master air waybill", "BILL_OF_LADING_HOUSE": "house bill of lading",
+    "BILL_OF_LADING_MASTER": "master bill of lading", "DELIVERY_NOTE": "delivery note",
+    "CERTIFICATE_OF_CONFORMITY": "certificate of conformity", "FREIGHT_CERTIFICATE": "freight certificate",
+    "INSURANCE_POLICY": "insurance policy", "PAYMENT_ADVICE": "payment advice", "TECHNICAL_WRITEUP": "technical write-up", "CATALOGUE": "product catalogue", "PRICE_LIST": "price list",
+    "BANK_STATEMENT": "bank statement", "RATE_QUOTATION": "rate quotation", "BOOKING_DETAILS": "booking details", "OTHER": "document"
+  },
+  "issuers": {
+    "COMMERCIAL_INVOICE": "the supplier", "PACKING_LIST": "the supplier", "PURCHASE_ORDER": "the importer",
+    "HAWB": "the forwarder who issued it", "MAWB": "the airline or its agent",
+    "BILL_OF_LADING_HOUSE": "the forwarder who issued it", "BILL_OF_LADING_MASTER": "the shipping line or its agent",
+    "DELIVERY_NOTE": "the supplier", "CERTIFICATE_OF_CONFORMITY": "the supplier", "FREIGHT_CERTIFICATE": "the agent who issued it",
+    "INSURANCE_POLICY": "the insurer", "PAYMENT_ADVICE": "the bank", "TECHNICAL_WRITEUP": "the importer", "CATALOGUE": "the supplier", "PRICE_LIST": "the supplier",
+    "BANK_STATEMENT": "the bank", "RATE_QUOTATION": "the sender of the rates", "BOOKING_DETAILS": "the booking team", "OTHER": "the issuer"
+  },
+
+  "air": {"volumetric_divisor_source": "document_or_setting"}
+}

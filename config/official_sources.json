@@ -1,0 +1,4 @@
+{
+  "comment": "Websites the agent may read when it looks up required documents. Add or remove domains here; subdomains are included. The links are never shown unless the sender asks for the sources.",
+  "domains": ["cbic.gov.in", "icegate.gov.in", "dgft.gov.in", "bis.gov.in", "meity.gov.in", "egazette.gov.in", "indiatradeportal.in", "cbic-gst.gov.in", "cpcb.nic.in", "eprewastecpcb.in", "legalmetrology.gov.in", "consumeraffairs.nic.in", "dot.gov.in", "saralsanchar.gov.in"]
+}
